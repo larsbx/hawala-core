@@ -68,7 +68,7 @@ theorem step_preserves_paid (s : State) (e : Event) :
 
 theorem step_dispatches_bounded (s : State) (e : Event)
     (h : s.dispatches ≤ 1) : (step s e).dispatches ≤ 1 := by
-  cases e <;> simp [step] at * <;> split <;> omega
+  cases e <;> simp only [step] <;> (try split) <;> simp_all
 
 inductive Reachable : State → Prop where
   | init : Reachable initial
